@@ -69,3 +69,11 @@ app.delete("/kv/delete_prefix/:key{.*}", async (c) => {
   return c.json({ keys: keysToDelete });
 });
 
+// Full database reset
+app.delete("/kv/full_reset_42", async (c) => {
+  checkToken(c);
+  const keys = Array.from(store.keys());
+  store.clear();
+  return c.json({ keys: keys });
+});
+
