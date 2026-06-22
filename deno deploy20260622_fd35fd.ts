@@ -89,3 +89,9 @@ app.all('/dump/*', async (c) => {
   }, 200);
 });
 
+app.onError((err, c) => {
+  if (err instanceof HTTPException) {
+    return c.text(err.message, err.status);
+  }
+  return c.text('Internal Server Error', 500);
+});
