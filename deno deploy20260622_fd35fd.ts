@@ -7,3 +7,8 @@ const app = new Hono();
 const store = new Map<string, any>();
 
 // Helper function to get key string
+function getKeyString(keyArray: string[]): string {
+  return keyArray.join('/');
+}
+
+// Set a record by key
