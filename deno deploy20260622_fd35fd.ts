@@ -30,3 +30,17 @@ app.get("/kv/get/:key{.*}", async (c) => {
   return c.json({ key: key.split('/'), value: value, versionstamp: null });
 });
 
+// List records with a key prefix
+app.get("/kv/list/:key{.*}", async (c) => {
+  checkToken(c);
+  const key = c.req.param("key");
+  const prefix = key;
+  const records = [];
+  for (const [k, v] of store.entries()) {
+    if (k.startsWith(prefix)) {
+      records.push({ key: k.split('/'), value: v, versionstamp: null });
+    }
+  }
+  return c.json({ records: records, cursor: "" });
+});
+
