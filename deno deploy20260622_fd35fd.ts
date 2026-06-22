@@ -14,3 +14,5 @@ function getKeyString(keyArray: string[]): string {
 // Set a record by key
 app.post("/kv/set/:key{.*}", async (c) => {
   checkToken(c);
+  const key = c.req.param("key");
+  const body = await c.req.json();
