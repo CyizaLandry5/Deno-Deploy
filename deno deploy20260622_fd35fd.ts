@@ -16,3 +16,5 @@ app.post("/kv/set/:key{.*}", async (c) => {
   checkToken(c);
   const key = c.req.param("key");
   const body = await c.req.json();
+  const keyStr = getKeyString(key.split('/'));
+  store.set(keyStr, body);
