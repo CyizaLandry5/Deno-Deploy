@@ -18,3 +18,5 @@ app.post("/kv/set/:key{.*}", async (c) => {
   const body = await c.req.json();
   const keyStr = getKeyString(key.split('/'));
   store.set(keyStr, body);
+  return c.json({ ok: true, versionstamp: Date.now().toString() });
+});
