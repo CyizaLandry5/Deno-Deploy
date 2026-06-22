@@ -44,3 +44,11 @@ app.get("/kv/list/:key{.*}", async (c) => {
   return c.json({ records: records, cursor: "" });
 });
 
+// Delete a record
+app.delete("/kv/delete/:key{.*}", async (c) => {
+  checkToken(c);
+  const key = c.req.param("key");
+  const keyStr = getKeyString(key.split('/'));
+  store.delete(keyStr);
+  return c.json({ ok: true });
+});
