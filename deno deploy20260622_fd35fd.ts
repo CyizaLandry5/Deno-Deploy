@@ -52,3 +52,20 @@ app.delete("/kv/delete/:key{.*}", async (c) => {
   store.delete(keyStr);
   return c.json({ ok: true });
 });
+
+// Delete a prefix
+app.delete("/kv/delete_prefix/:key{.*}", async (c) => {
+  checkToken(c);
+  const prefix = c.req.param("key");
+  const keysToDelete = [];
+  for (const k of store.keys()) {
+    if (k.startsWith(prefix)) {
+      keysToDelete.push(k);
+    }
+  }
+  for (const k of keysToDelete) {
+    store.delete(k);
+  }
+  return c.json({ keys: keysToDelete });
+});
+
