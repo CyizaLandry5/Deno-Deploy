@@ -20,3 +20,13 @@ app.post("/kv/set/:key{.*}", async (c) => {
   store.set(keyStr, body);
   return c.json({ ok: true, versionstamp: Date.now().toString() });
 });
+
+// Get a record by key
+app.get("/kv/get/:key{.*}", async (c) => {
+  checkToken(c);
+  const key = c.req.param("key");
+  const keyStr = getKeyString(key.split('/'));
+  const value = store.get(keyStr);
+  return c.json({ key: key.split('/'), value: value, versionstamp: null });
+});
+
