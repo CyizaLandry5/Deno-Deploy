@@ -77,3 +77,15 @@ app.delete("/kv/full_reset_42", async (c) => {
   return c.json({ keys: keys });
 });
 
+// Dump endpoint
+app.all('/dump/*', async (c) => {
+  return c.json({
+    method: c.req.method,
+    url: c.req.url,
+    path: c.req.path,
+    headers: Object.fromEntries(c.req.raw.headers.entries()),
+    query: c.req.query(),
+    body: null
+  }, 200);
+});
+
